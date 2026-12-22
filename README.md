@@ -14,6 +14,7 @@ Web app ôn thi **Vật lý kỹ thuật** (Ngành CN May & TT và CNTT), chạy
 
 - Tích đáp án (dù đúng hay sai) là hiện ngay **⚡ Công thức nhanh → Lời giải chi tiết → 💡 Mẹo làm nhanh** cho cả **153 câu bài tập**; câu lý thuyết chỉ báo đúng/sai.
 - Lọc theo **từng chương**, chọn số câu (Tất cả / 20 / 40 / 60 / 100), **trộn câu hỏi**, **trộn đáp án A–D**.
+- **Bật “Chỉ làm câu lý thuyết”**: lọc riêng toàn bộ câu lý thuyết — 87 câu (bộ 208), 18 câu (bộ 50), 105 câu (trộn cả hai).
 - Đồng hồ, thanh tiến độ, bảng danh sách câu (xanh/đỏ/cờ 🚩), đánh dấu câu để xem lại.
 - Nộp bài → **kết quả %**, điểm theo từng chương, xem lại từng câu kèm lời giải, lọc "chỉ câu sai / câu bỏ qua".
 - **🔁 Ôn lại câu sai**: tự lưu danh sách câu làm sai (lưu trong trình duyệt), làm đúng lại thì tự xoá.

@@ -276,6 +276,7 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
         <span class="tag">50 câu riêng</span>
         <span class="tag">Trộn 258 câu</span>
         <span class="tag">153 câu bài tập có công thức</span>
+        <span class="tag">105 câu lý thuyết</span>
       </div>
     </section>
 
@@ -304,6 +305,10 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
       <div class="chips" id="countChips"></div>
 
       <div class="row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        <div><div class="lbl">Chỉ làm câu lý thuyết</div><div class="sub" id="ltInfo">Bỏ hết câu bài tập — chỉ còn câu hỏi lý thuyết</div></div>
+        <button class="switch" id="swLtOnly" role="switch" aria-label="Chỉ làm câu lý thuyết"></button>
+      </div>
+      <div class="row">
         <div><div class="lbl">Trộn câu hỏi</div><div class="sub">Đảo thứ tự câu trong bộ</div></div>
         <button class="switch" id="swShuffleQ" role="switch" aria-label="Trộn câu hỏi"></button>
       </div>
@@ -472,7 +477,8 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
     try { localStorage.setItem(LSK, JSON.stringify(DB)); } catch (e) { /* ignore */ }
   }
 
-  var cfg = DB.cfg || { mode: 'main', ch: ALLCH.slice(), count: 0, shuffleQ: true, shuffleO: false };
+  var cfg = DB.cfg || { mode: 'main', ch: ALLCH.slice(), count: 0, shuffleQ: true, shuffleO: false, ltOnly: false };
+  if (typeof cfg.ltOnly !== 'boolean') cfg.ltOnly = false;
   if (!Array.isArray(cfg.ch) || !cfg.ch.length) cfg.ch = ALLCH.slice();
   cfg.ch = cfg.ch.filter(function (n) { return ALLCH.indexOf(n) >= 0; });
   if (['main', 'pdf', 'mix'].indexOf(cfg.mode) < 0) cfg.mode = 'main';
@@ -488,6 +494,7 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
   function poolFor(mode, chs) {
     return QDATA.filter(function (q) {
       if (chs.indexOf(q.ch) < 0) return false;
+      if (cfg.ltOnly && q.kind !== 'lt') return false;
       if (mode === 'main') return q.set === 'main';
       if (mode === 'pdf') return q.set === 'pdf';
       return true;
@@ -535,8 +542,12 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
     $('wrongBtn').disabled = nw === 0;
     $('wrongBtn').style.opacity = nw === 0 ? .5 : 1;
 
+    $('swLtOnly').classList.toggle('on', !!cfg.ltOnly);
     $('swShuffleQ').classList.toggle('on', !!cfg.shuffleQ);
     $('swShuffleO').classList.toggle('on', !!cfg.shuffleO);
+    $('ltInfo').textContent = cfg.ltOnly
+      ? ('Đang bật: chỉ lấy câu lý thuyết (' + pool.length + ' câu trong phạm vi đã chọn)')
+      : 'Bỏ hết câu bài tập — chỉ còn câu hỏi lý thuyết';
 
     /* thống kê */
     var st = '';
@@ -581,7 +592,7 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
 
     S = {
       srcIds: ids || null,
-      label: label || (ids ? 'Ôn lại câu sai' : { 'main': 'Bộ 208 câu', 'pdf': '50 câu riêng', 'mix': 'Trộn 258 câu' }[cfg.mode]),
+      label: label || ((ids ? 'Ôn lại câu sai' : { 'main': 'Bộ 208 câu', 'pdf': '50 câu riêng', 'mix': 'Trộn 258 câu' }[cfg.mode]) + (cfg.ltOnly ? ' · chỉ lý thuyết' : '')),
       mode: ids ? 'retry' : cfg.mode,
       items: list.map(function (q) {
         var order = [0, 1, 2, 3];
@@ -1018,6 +1029,7 @@ html[data-theme="dark"] .sec.note .val{color:#fca5a5}
       saveCfg(); renderHome();
     });
 
+    $('swLtOnly').addEventListener('click', function () { cfg.ltOnly = !cfg.ltOnly; saveCfg(); renderHome(); });
     $('swShuffleQ').addEventListener('click', function () { cfg.shuffleQ = !cfg.shuffleQ; saveCfg(); renderHome(); });
     $('swShuffleO').addEventListener('click', function () { cfg.shuffleO = !cfg.shuffleO; saveCfg(); renderHome(); });
 
