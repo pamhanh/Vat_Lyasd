@@ -1,0 +1,63 @@
+HƯỚNG DẪN MỞ WEBAPP TRÊN iPAD (đọc 1 phút là làm được)
+File app: OnTap_VatLyKyThuat.html  (một file duy nhất, không cần internet)
+
+──────────────────────────────────────────────────────────────────────
+VÌ SAO TRÊN iPAD "KHÔNG BẤM ĐƯỢC"?
+──────────────────────────────────────────────────────────────────────
+Nếu bạn mở file .html trực tiếp trong app "Tệp" (Files) / nhấn vào file trong
+Zalo, Messenger, Telegram, Google Drive... thì iPad chỉ hiện "Xem nhanh"
+(Quick Look) để xem trước trang — chế độ này TẮT JavaScript, nên nút bấm,
+đáp án, đồng hồ... đều không chạy. Trên máy tính (Chrome/Edge) thì vẫn bình
+thường.
+
+Dấu hiệu nhận biết: ở đầu trang vẫn còn dòng vàng "⏳ Đang khởi động…" và
+các ô chọn chương trống trơn.
+→ Cách xử lý: mở app bằng MỘT trong các cách A / B / C dưới đây.
+
+──────────────────────────────────────────────────────────────────────
+CÁCH A (dễ nhất, cần máy tính ở gần, 30 giây)
+──────────────────────────────────────────────────────────────────────
+1. Máy tính và iPad nối CÙNG một mạng Wi-Fi.
+2. Trên máy tính: nháy đúp file  Mo_tren_iPad.bat  (trong cùng thư mục này).
+   - Cửa sổ đen hiện ra 2 địa chỉ, ví dụ:
+       Tren IPAD (Safari):  http://192.168.1.23:8765/OnTap_VatLyKyThuat.html
+   - Nếu Windows hỏi "Allow access" → bấm Allow (mạng riêng).
+3. Trên iPad: mở Safari, gõ đúng địa chỉ ở dòng "Tren IPAD".
+   (Bấm nút chia sẻ ➜ "Thêm vào màn hình chính" để lần sau vào như 1 app.)
+4. Xong! Muốn tắt: đóng cửa sổ đen trên máy tính.
+   * Lỗi không vào được: kiểm tra cùng Wi-Fi, tắt VPN, hoặc tạm tắt
+     Windows Firewall cho mạng Private rồi chạy lại.
+
+──────────────────────────────────────────────────────────────────────
+CÁCH B (không cần máy tính bên cạnh — đưa lên web tĩnh, mở bằng Safari)
+──────────────────────────────────────────────────────────────────────
+1. Vào https://app.netlify.com/drop  (miễn phí, không cần thẻ).
+2. Kéo thả file OnTap_VatLyKyThuat.html vào ô "Drop your site here".
+3. Netlify cho một địa chỉ dạng https://ten-ngau-nhien.netlify.app/OnTap_VatLyKyThuat.html
+4. Trên iPad: mở Safari ➜ dán địa chỉ đó ➜ chạy đầy đủ, còn "Thêm vào màn hình
+   chính" được. (Có internet là mở được; tiến độ lưu ngay trên máy iPad.)
+   Có thể dùng cách tương tự với GitHub Pages / Cloudflare Pages.
+
+──────────────────────────────────────────────────────────────────────
+CÁCH C (chạy hoàn toàn ngoại tuyến trên iPad, cần cài 1 app miễn phí)
+──────────────────────────────────────────────────────────────────────
+C1. App "Documents by Readdle" (miễn phí, App Store):
+    - Chép file OnTap_VatLyKyThuat.html vào app (Files ➜ chia sẻ ➜ Copy to
+      Documents, hoặc kéo vào app).
+    - Mở app Documents ➜ bấm vào file .html ➜ app mở bằng trình duyệt nội bộ
+      (có chạy JavaScript) ➜ bấm được bình thường.
+
+C2. App "a-Shell" (miễn phí, App Store) — dành cho bạn thích gọn:
+    - Chép file vào a-Shell, rồi gõ:   cd ~/Documents ; python3 -m http.server 8000
+    - Mở Safari iPad ➜ http://localhost:8000/OnTap_VatLyKyThuat.html
+
+C3. App "Koder" / "HTML Viewer" (App Store): mở file .html trong app, chọn
+    chế độ Preview (có JS).
+
+──────────────────────────────────────────────────────────────────────
+LƯU Ý KHI DÙNG
+──────────────────────────────────────────────────────────────────────
+- Bộ đáp án, "câu sai", kỷ lục được lưu trong bộ nhớ trình duyệt (localStorage)
+  của chính thiết bị đó. Đổi cách mở (file ↔ http) là tiến độ bắt đầu lại.
+- Trên iPad, xoay ngang/dọc đều dùng tốt; các nút đã đủ lớn để bấm bằng tay.
+- Không cần mạng khi đã mở được trang (trừ Cách B).
