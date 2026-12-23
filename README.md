@@ -9,11 +9,13 @@ Web app ôn thi **Vật lý kỹ thuật** (Ngành CN May & TT và CNTT), chạy
 | **Bộ 208 câu** | 208 | 6 chương, 87 câu lý thuyết + 121 câu bài tập (theo bộ đề gốc 36 trang) |
 | **50 câu riêng** | 50 | Bộ "Ôn Tập vật lý kĩ thuật by Giáo Sư Đạt" (file PDF) |
 | **Trộn cả hai** | 258 | Gộp 208 + 50, bốc ngẫu nhiên |
+| **Biến thể cùng dạng** | 92 | 92 câu bài tập MỚI — cùng dạng với đề nhưng khác số liệu (21 Cơ học · 17 Nhiệt · 15 Điện tĩnh · 18 Từ trường · 9 Tương đối · 12 Quang), lọc theo từng **dạng bài** |
 
 ## Tính năng
 
 - Tích đáp án (dù đúng hay sai) là hiện ngay **⚡ Công thức nhanh → Lời giải chi tiết → 💡 Mẹo làm nhanh** cho cả **153 câu bài tập**; câu lý thuyết chỉ báo đúng/sai.
 - Lọc theo **từng chương**, chọn số câu (Tất cả / 20 / 40 / 60 / 100), **trộn câu hỏi**, **trộn đáp án A–D**.
+- **Chế độ “Biến thể cùng dạng”**: luyện các bài cùng dạng nhưng khác số để tránh nhầm lẫn — mỗi câu có ghi rõ tên dạng, công thức, lời giải, mẹo và bẫy hay gặp.
 - **Bật “Chỉ làm câu lý thuyết”**: lọc riêng toàn bộ câu lý thuyết — 87 câu (bộ 208), 18 câu (bộ 50), 105 câu (trộn cả hai).
 - Đồng hồ, thanh tiến độ, bảng danh sách câu (xanh/đỏ/cờ 🚩), đánh dấu câu để xem lại.
 - Nộp bài → **kết quả %**, điểm theo từng chương, xem lại từng câu kèm lời giải, lọc "chỉ câu sai / câu bỏ qua".
